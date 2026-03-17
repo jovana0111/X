@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Resumen Matutino de X</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #15202b; /* Tema oscuro de Twitter */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .header {
+            background-color: #1da1f2; /* Azul Twitter */
+            color: white;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #15202b;
+        }
+        .tweet-card {
+            background: #192734;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #38444d;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .tweet-card:hover {
+            transform: translateY(-2px);
+            border-color: #1da1f2;
+        }
+        .tweet-author {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1da1f2;
+        }
+        .tweet-time {
+            color: #8899a6;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .tweet-text {
+            font-size: 1.1rem;
+            color: #ffffff;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #8899a6;
+            background: #192734;
+            border-radius: 16px;
+            border: 1px dashed #38444d;
+        }
+        .refresh-btn {
+            background-color: #1da1f2;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .refresh-btn:hover {
+            background-color: #1a91da;
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header text-center">
+        <h1>☕ Resumen Matutino</h1>
+        <p class="mb-0">Lo que pasó en tu feed mientras dormías</p>
+    </div>
+
+    <div class="container">
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6">
+                <h4 class="mb-0">Últimos Tweets</h4>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <a href="/" class="btn refresh-btn">🔄 Actualizar Reporte</a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                
+                {% if tweets %}
+                    <!-- CAJA DE RESUMEN INTELIGENTE -->
+                    <div class="tweet-card" style="border-color: #1da1f2; border-width: 2px;">
+                        <h5 style="color: #1da1f2; margin-bottom: 15px;">🤖 Tendencias del Resumen:</h5>
+                        <p style="font-size: 1.1rem; line-height: 1.6;">{{ resumen }}</p>
+                    </div>
+
+                    <p class="text-secondary mt-4 mb-3">Detalle de las {{ tweets|length }} actualizaciones encontradas:</p>
+                    
+                    {% for tweet in tweets %}
+                    <div class="tweet-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="tweet-author">{{ tweet['Autor'] }}</span>
+                            <span class="tweet-time">{{ tweet['Tiempo'] }}</span>
+                        </div>
+                        <div class="tweet-text">{{ tweet['Texto'] }}</div>
+                    </div>
+                    {% endfor %}
+                    
+                {% else %}
+                    <div class="empty-state">
+                        <h3>No hay datos todavía o tu feed estuvo vacío</h3>
+                        <p>Para cargar noticias de hoy, ve a la carpeta de tu código y haz <strong>doble clic en el archivo <code>iniciar_rutina.bat</code></strong>. Eso abrirá Chrome y extraerá todo automáticamente.</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
